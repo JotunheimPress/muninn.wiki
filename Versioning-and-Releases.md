@@ -1,6 +1,6 @@
 # Versioning and Releases
 
-Muninn is **alpha** (`0.1.0a1`). Versions follow [PEP 440](https://peps.python.org/pep-0440/) and, from 1.0, [semantic versioning](https://semver.org/).
+Muninn is **alpha** (`0.1.0a3`). Versions follow [PEP 440](https://peps.python.org/pep-0440/) and, from 1.0, [semantic versioning](https://semver.org/).
 
 ## What alpha means for you
 
@@ -8,11 +8,19 @@ Muninn is **alpha** (`0.1.0a1`). Versions follow [PEP 440](https://peps.python.o
 - **Behaviour changes are called out.** Anything that changes what a prompt contains or how memory is kept (the pinned golden output, a constant, a stored format) gets its own entry under **Changed behaviour** in the [changelog](https://github.com/JotunheimPress/muninn/blob/main/CHANGELOG.md), even in a patch release.
 - **Stored data keeps loading.** A release that changes an on-disk format (`Relationship`, the recall index) still reads the old one, or the changelog says how to migrate.
 
-**Pin a tag** (`@v0.1.0a1`), read the changelog before moving, and rerun your app's memory eval when a release lists behaviour changes.
+**Pin a tag** (`@v0.1.0a3`), read the changelog before moving, and rerun your app's memory eval when a release lists behaviour changes.
 
 ## Releases
 
 Each release is a git tag, `v<version>`, with a GitHub release: <https://github.com/JotunheimPress/muninn/releases>. Pre-releases are marked as such.
+
+| Version | Date | Highlights |
+|---|---|---|
+| `0.1.0a3` | 2026-12-02 | `label=`: a split turn's later pieces name their speaker. A span of several turns is never cut. |
+| `0.1.0a2` | 2026-12-02 | `fold.drive`: runs the fold passes and commits only whole turns. |
+| `0.1.0a1` | 2026-12-02 | First tagged, public release (MIT). Recall store fixes; an over-long turn is split across passes, not cut. |
+
+The [changelog](https://github.com/JotunheimPress/muninn/blob/main/CHANGELOG.md) has the details.
 
 ## Making a release (maintainers)
 

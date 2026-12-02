@@ -5,8 +5,8 @@
 Muninn is not on PyPI. Install a release tag from GitHub:
 
 ```bash
-pip install "muninn @ git+https://github.com/JotunheimPress/muninn@v0.1.0a1"           # numpy + pydantic only
-pip install "muninn[embed] @ git+https://github.com/JotunheimPress/muninn@v0.1.0a1"    # + semantic recall and dedupe
+pip install "muninn @ git+https://github.com/JotunheimPress/muninn@v0.1.0a3"           # numpy + pydantic only
+pip install "muninn[embed] @ git+https://github.com/JotunheimPress/muninn@v0.1.0a3"    # + semantic recall and dedupe
 ```
 
 Requires **Python 3.12+**. Always pin a tag: memory behaviour ends up in your prompts, so take new versions on purpose.
@@ -64,19 +64,21 @@ def build_prompt(system, history, rel, user_text, index_path, window, max_tokens
 
 async def fold_memory(llm, turns, start, upto, render, window, previous=""):
     """Write time: fold turns [start, upto) into the rolling summary, pass by pass."""
-    memory, done = previous, start
-    for end, transcript in fold.fold_chunks(turns, start, upto, render, fold.fold_budget(window)):
+    async def step(memory, p):                      # one pass: fold p.transcript into memory
         text, cut = await llm.generate_answer_full(
-            f"{FOLD_PROMPT}\n\nExisting memory:\n{memory}\n\nNew events:\n{transcript}",
+            f"{FOLD_PROMPT}\n\nExisting memory:\n{memory}\n\nNew events:\n{p.transcript}",
             {"max_length": 400})
         notes, stand = summary.finish(text, cut)
-        notes, _junk = checks.clean_memory(notes, transcript=transcript, prompt=FOLD_PROMPT)
+        notes, _junk = checks.clean_memory(notes, transcript=p.transcript, prompt=FOLD_PROMPT)
         if stand is None:
-            stand = await summary.repair_stand(llm.generate_answer, transcript, "Mira and Eli")
-        if not (notes or stand):
-            break                                   # failed pass: keep what landed, retry later
-        memory, done = summary.join(notes, stand), end
-    return memory, done                             # store both; `done` is the high-water mark
+            stand = await summary.repair_stand(llm.generate_answer, p.transcript, "Mira and Eli")
+        return summary.join(notes, stand) if (notes or stand) else None   # None: refused
+
+    # drive() commits only whole turns: a refused pass keeps what landed before it, and a
+    # turn too long for one pass is never half in the memory and half "not folded yet".
+    run = await fold.drive(turns, start, upto, render, step, previous,
+                           budget=fold.fold_budget(window))
+    return run.state, run.end                       # store both; `end` is the high-water mark
 ```
 
 After each reply, move the relationship by the reply's emotion with `relationship.update(rel, emotion)`, and index the user's own turns for recall with `recall.index_add(index_path, [{"text": ..., "kind": "turn"}])`.

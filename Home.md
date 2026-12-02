@@ -11,7 +11,7 @@ Muninn is a Python library, not a service. It has no server, no database and no 
 - **Fact dedupe and reinforcement**, so a detail that keeps coming up outlasts one mentioned once ([[Facts and Reinforcement]])
 - **Relationships and per-character memory**: multi-axis relationship state, emotion valence, and what one character remembers about another ([[Relationships and Characters]])
 
-> **Alpha.** Muninn is at `0.1.0a1`. Any release may change the API, and behaviour changes are always called out in the [changelog](https://github.com/JotunheimPress/muninn/blob/main/CHANGELOG.md). See [[Versioning and Releases]].
+> **Alpha.** Muninn is at `0.1.0a3`. Any release may change the API, and behaviour changes are always called out in the [changelog](https://github.com/JotunheimPress/muninn/blob/main/CHANGELOG.md). See [[Versioning and Releases]].
 
 ## Start here
 

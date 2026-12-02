@@ -18,7 +18,7 @@ Muninn never calls back into your app, and it never reads or writes your app's s
 | Prompt time | `context` | effective window (setting vs. backend), token estimate, `fit_history`, `reply_reserve` |
 | | `recall` | `index_search` (margin gate), `index_keyword_search`, `recall_block` |
 | | `relationship` | `descriptor` and `boundary_note` for the prompt |
-| Write time | `fold` | `fold_chunks`, `fold_budget`: context-sized passes over a range of turns |
+| Write time | `fold` | `drive` (runs the passes, commits whole turns), `fold_chunks`, `fold_budget`: context-sized passes over a range of turns |
 | | `text` | `strip_reasoning`: the answer only, before anything is stored |
 | | `summary` | the closing "Where things stand:" line: `finish`, `join`, `repair_stand` |
 | | `rolling` | a rolling summary that appends notes and condenses the oldest (`fold`, `check`) |
@@ -56,8 +56,8 @@ sequenceDiagram
     A->>M: emotion.valence_of, relationship.update
     A->>S: save the turn and the relationship
     Note over A,M: then a background memory job, never blocking the reply
-    A->>M: fold.fold_chunks(turns to fold, render, budget)
-    loop each context-sized pass
+    A->>M: fold.drive(turns to fold, render, step, state, budget, label)
+    loop each context-sized pass (drive calls the app's step)
         A->>L: fold prompt + transcript
         L-->>A: text, truncated?
         A->>M: text.strip_reasoning, summary.finish, checks.clean_memory
@@ -65,6 +65,7 @@ sequenceDiagram
             A->>L: summary.repair_stand, one short call
         end
     end
+    M-->>A: run.state, run.end (whole turns only)
     A->>M: checks.keep_facts, facts.dedupe_facts, recall.index_add
     A->>S: save summary, facts, index
 ```
