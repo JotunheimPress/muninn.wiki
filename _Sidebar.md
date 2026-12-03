@@ -7,10 +7,12 @@
 
 **Topics**
 - [[Context and Folding]]
+- [[Context Window and Model Choice]]
 - [[Summaries and Long-Term Memory]]
 - [[Recall]]
 - [[Facts and Reinforcement]]
 - [[Relationships and Characters]]
+- [[Optional Memory Systems]]
 
 **Project**
 - [[Versioning and Releases]]

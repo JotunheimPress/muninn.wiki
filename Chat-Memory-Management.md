@@ -130,6 +130,8 @@ Rules that keep the budget honest:
 - **Don't show anything twice.** `recall.recall_block(hits, budget, already_shown=long_term_block)` skips hits that are already in the pinned block.
 - **Folds have their own budget.** A fold pass is a separate model call with its own window: `fold.fold_budget(window)` leaves 3,000 tokens for the fold instructions, the existing memory and the reply, and gives the rest to transcript, about 20,000 characters per pass in an 8K window.
 
+These numbers assume an 8K window. For what changes at 32K or 128K, and what it costs in memory, see [[Context Window and Model Choice]].
+
 ---
 
 ## 4. Two paths: reading and writing
@@ -254,3 +256,5 @@ The pattern across all of these: **the model proposes, code decides.** The model
 - [[Summaries and Long-Term Memory]]: `rolling`, `summary`, `checks`, `consolidate`
 - [[Recall]]: indexes, stores and the relevance gate
 - [[Facts and Reinforcement]]: dedupe, the veto, ACT-R strength and eviction
+- [[Optional Memory Systems]]: embedding vectors, hybrid recall, the choice backend, and what an app can add beyond Muninn
+- [[Context Window and Model Choice]]: the KV cache, model and hardware choice, and how a larger window changes these budgets

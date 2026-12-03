@@ -12,6 +12,8 @@ Muninn is a Python library, not a service. It has no server, no database and no 
 - **An optional choice backend** for memory's yes/no decisions (is a turn worth reading, does a fact expire), so the model picks a label instead of inventing an answer ([[Facts and Reinforcement]])
 - **Relationships and per-character memory**: multi-axis relationship state, emotion valence, and what one character remembers about another ([[Relationships and Characters]])
 
+Most of it needs nothing but your chat model. [[Optional Memory Systems]] covers what you can add (embedding vectors, a keyword index, a choice backend) and why, and [[Context Window and Model Choice]] covers how a bigger window, a different model or more memory changes the budgets.
+
 > **Alpha.** Muninn is at `0.1.0a4`. Any release may change the API, and behaviour changes are always called out in the [changelog](https://github.com/JotunheimPress/muninn/blob/main/CHANGELOG.md). See [[Versioning and Releases]].
 
 ## Start here
