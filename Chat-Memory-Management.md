@@ -258,4 +258,5 @@ The pattern across all of these: **the model proposes, code decides.** The model
 - [[Recall]]: indexes, stores and the relevance gate
 - [[Facts and Reinforcement]]: dedupe, the veto, ACT-R strength and eviction
 - [[Optional Memory Systems]]: embedding vectors, hybrid recall, the choice backend, and what an app can add beyond Muninn
+- [[Memory Lanes]]: memory across many conversations: lanes, bridges, forks, the commons, and characters' perspectives (design)
 - [[Context Window and Model Choice]]: the KV cache, model and hardware choice, and how a larger window changes these budgets
