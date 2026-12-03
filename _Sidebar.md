@@ -2,6 +2,7 @@
 
 **Using Muninn**
 - [[Chat Memory Management]]
+- [[Adding Memory to a Basic Chat]]
 - [[Getting Started]]
 - [[Architecture]]
 

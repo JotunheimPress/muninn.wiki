@@ -250,6 +250,7 @@ The pattern across all of these: **the model proposes, code decides.** The model
 
 ## 7. Where to go next
 
+- [[Adding Memory to a Basic Chat]]: a basic chat with a summary fold, then the same chat with Muninn, side by side
 - [[Getting Started]]: install Muninn and a minimal integration that runs as a test
 - [[Architecture]]: what the host app provides, and one chat turn end to end
 - [[Context and Folding]]: `fit_history`, `fold_chunks`, `drive`
