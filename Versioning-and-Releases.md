@@ -1,6 +1,6 @@
 # Versioning and Releases
 
-Muninn is **alpha** (`0.1.0a4`). Versions follow [PEP 440](https://peps.python.org/pep-0440/) and, from 1.0, [semantic versioning](https://semver.org/).
+Muninn is **alpha** (`0.1.0a5`). Versions follow [PEP 440](https://peps.python.org/pep-0440/) and, from 1.0, [semantic versioning](https://semver.org/).
 
 ## What alpha means for you
 
@@ -8,7 +8,7 @@ Muninn is **alpha** (`0.1.0a4`). Versions follow [PEP 440](https://peps.python.o
 - **Behaviour changes are called out.** Anything that changes what a prompt contains or how memory is kept (the pinned golden output, a constant, a stored format) gets its own entry under **Changed behaviour** in the [changelog](https://github.com/JotunheimPress/muninn/blob/main/CHANGELOG.md), even in a patch release.
 - **Stored data keeps loading.** A release that changes an on-disk format (`Relationship`, the recall index) still reads the old one, or the changelog says how to migrate.
 
-**Pin a tag** (`@v0.1.0a4`), read the changelog before moving, and rerun your app's memory eval when a release lists behaviour changes.
+**Pin a tag** (`@v0.1.0a5`), read the changelog before moving, and rerun your app's memory eval when a release lists behaviour changes.
 
 ## Releases
 
@@ -16,6 +16,7 @@ Each release is a git tag, `v<version>`, with a GitHub release: <https://github.
 
 | Version | Date | Highlights |
 |---|---|---|
+| `0.1.0a5` | 2026-12-03 | `lanes`: memory lanes ([[Memory Lanes]]): walled recall by lane and witness, one-hop bridges, `bridge_block`, bridge suggestions (`related`). `facts.across_lanes` and `facts.about_user` for promotion candidates; `recall.passes_gate`. Tested chat examples in `examples/` ([[Adding Memory to a Basic Chat]]). No behaviour change for existing calls. |
 | `0.1.0a4` | 2026-12-02 | `choice`: an optional choice backend. `facts.worth_reading` (skip turns that surely hold nothing), `facts.lifetime` / `expires_from` (does a fact end, and when), `classify_activity(choose=)`. No behaviour change without a backend. |
 | `0.1.0a3` | 2026-12-02 | `label=`: a split turn's later pieces name their speaker. A span of several turns is never cut. |
 | `0.1.0a2` | 2026-12-02 | `fold.drive`: runs the fold passes and commits only whole turns. |

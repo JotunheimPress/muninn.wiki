@@ -2,7 +2,7 @@
 
 A design model for memory across many conversations: which past information may reach a prompt, and which boundaries it may cross. It describes the model first in neutral terms, as a task-centric chat tool, and then for character role-play, where the same model gains perspective and rules.
 
-> **Status:** Muninn's mechanics are in `main` since #23 (unreleased; next alpha): the `lanes` module, `facts.across_lanes` and `facts.about_user`. Storage, bridges and the confirmation UI belong to the apps.
+> **Status:** Muninn's mechanics shipped in `0.1.0a5` (#23): the `lanes` module, `facts.across_lanes` and `facts.about_user`. Storage, bridges and the confirmation UI belong to the apps.
 
 ## Why not "session"
 

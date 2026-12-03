@@ -5,8 +5,8 @@
 Muninn is not on PyPI. Install a release tag from GitHub:
 
 ```bash
-pip install "muninn @ git+https://github.com/JotunheimPress/muninn@v0.1.0a4"           # numpy + pydantic only
-pip install "muninn[embed] @ git+https://github.com/JotunheimPress/muninn@v0.1.0a4"    # + semantic recall and dedupe
+pip install "muninn @ git+https://github.com/JotunheimPress/muninn@v0.1.0a5"           # numpy + pydantic only
+pip install "muninn[embed] @ git+https://github.com/JotunheimPress/muninn@v0.1.0a5"    # + semantic recall and dedupe
 ```
 
 Requires **Python 3.12+**. Always pin a tag: memory behaviour ends up in your prompts, so take new versions on purpose.
