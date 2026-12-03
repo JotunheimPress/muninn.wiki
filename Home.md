@@ -9,9 +9,10 @@ Muninn is a Python library, not a service. It has no server, no database and no 
 - **Summaries that can't lose the story**: append-only notes, a "Where things stand" line, and checks that reject a bad pass ([[Summaries and Long-Term Memory]])
 - **Semantic recall** of past turns and facts, with a conservative relevance gate and an optional keyword index ([[Recall]])
 - **Fact dedupe and reinforcement**, so a detail that keeps coming up outlasts one mentioned once ([[Facts and Reinforcement]])
+- **An optional choice backend** for memory's yes/no decisions (is a turn worth reading, does a fact expire), so the model picks a label instead of inventing an answer ([[Facts and Reinforcement]])
 - **Relationships and per-character memory**: multi-axis relationship state, emotion valence, and what one character remembers about another ([[Relationships and Characters]])
 
-> **Alpha.** Muninn is at `0.1.0a3`. Any release may change the API, and behaviour changes are always called out in the [changelog](https://github.com/JotunheimPress/muninn/blob/main/CHANGELOG.md). See [[Versioning and Releases]].
+> **Alpha.** Muninn is at `0.1.0a4`. Any release may change the API, and behaviour changes are always called out in the [changelog](https://github.com/JotunheimPress/muninn/blob/main/CHANGELOG.md). See [[Versioning and Releases]].
 
 ## Start here
 

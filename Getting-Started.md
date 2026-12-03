@@ -5,8 +5,8 @@
 Muninn is not on PyPI. Install a release tag from GitHub:
 
 ```bash
-pip install "muninn @ git+https://github.com/JotunheimPress/muninn@v0.1.0a3"           # numpy + pydantic only
-pip install "muninn[embed] @ git+https://github.com/JotunheimPress/muninn@v0.1.0a3"    # + semantic recall and dedupe
+pip install "muninn @ git+https://github.com/JotunheimPress/muninn@v0.1.0a4"           # numpy + pydantic only
+pip install "muninn[embed] @ git+https://github.com/JotunheimPress/muninn@v0.1.0a4"    # + semantic recall and dedupe
 ```
 
 Requires **Python 3.12+**. Always pin a tag: memory behaviour ends up in your prompts, so take new versions on purpose.
@@ -41,6 +41,8 @@ Semantic recall ([[Recall]]) and semantic fact dedupe ([[Facts and Reinforcement
 2. **A transcript renderer**, `render(messages) -> str`, with one `Name: text` line per turn. The pasted-transcript check reads speaker names from those labels.
 3. **Its own storage.** Muninn returns values and your app decides where they live. `Relationship` is a pydantic model, so `model_dump_json()` is its on-disk format.
 4. **Its own prompts.** Pass the fold and fact prompts to `checks.clean_memory` / `checks.keep_facts` so that echoed rules can be recognised.
+
+Optionally, **a choice backend** (since 0.1.0a4): `async choose(text, question, {label: description}) -> (label, confidence) | None`, answered from a model's label probabilities rather than generated text. See [[Facts and Reinforcement]]. Every step that takes one works without it.
 
 ## A minimal integration
 

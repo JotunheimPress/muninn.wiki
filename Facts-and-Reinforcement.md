@@ -8,6 +8,22 @@
 
 **The veto.** Embeddings rate "Eli's sister is Nadia" and "Eli's sister is Mara" as near-duplicates. `veto(a, b, corpus)` keeps two facts apart when they name different people, places or numbers. Names are learned from the store itself (`known_names`: words seen capitalised mid-sentence and never in lowercase), and numbers clash only with numbers.
 
+## The choice backend: decisions, not writing (since 0.1.0a4)
+
+Some memory steps are a choice between a few labels: is this turn worth reading for facts, does this fact last or end. A generating model handles those badly. Asked "any facts here?", it invents some. A **choice backend** answers a multiple-choice question from the model's label probabilities instead: a label and a confidence, nothing to parse.
+
+```python
+async def choose(text, question, labels) -> tuple[str, float] | None   # labels: {label: description}
+```
+
+Your app passes one in, as it passes `generate`. `muninn.choice.ask(choose, text, question, labels)` never raises: no backend, an exception, an unknown label or a confidence outside 0..1 all read as `None`, and every step then does what it did without a backend.
+
+| Function | What |
+|---|---|
+| `worth_reading(choose, items, text=..., *, question=, labels=, nothing=, min_conf=)` | The items an extractor should read: every item, less those the backend says hold `nothing` with at least `GATE_MIN` (0.9) confidence. Default labels: instruction, fact, event, nothing. On 48 labelled user turns × 3, a generating model invented 21 memories and a choice backend none (6 missed). |
+| `lifetime(text, choose=None, now=None)` | `("", "")` for a lasting fact, or `("timebound", "YYYY-MM-DD")`. The backend decides the kind at `LIFETIME_MIN` (0.6); without an answer, `TIME_WORDS` do. |
+| `expires_from(text, now)` | The end date read from the words: "tomorrow", "on Thursday", "next weekend", "in three weeks", "until the 3rd", "in March". Vague ("for a while") falls back to `DEFAULT_TIMEBOUND_DAYS` (30). |
+
 ## `muninn.reinforce`: memories that keep coming up
 
 Without reinforcement, every capped store evicts by age. A detail the user raises in every chat goes exactly when one raised once would, because the repeat is dropped by dedupe and leaves no trace.

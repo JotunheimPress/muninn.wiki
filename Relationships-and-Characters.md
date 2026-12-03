@@ -9,7 +9,7 @@ A `Relationship` (from `muninn.models`) is the state between one character and o
 | `update(rel, emotion, power=0.0, social=50.0, valence=None)` | Applies one reply's emotional read to the axes (mutates and returns `rel`). Driven by the classified emotion and its valence. The axes grow and can drop through interactions; there is no idle decay. |
 | `stage_of(rel)` | Stranger → Acquaintance → Friend → Close → Romantic → Intimate |
 | `emotional_level(rel)` | guarded, reserved, open, vulnerable, deeply bonded |
-| `physical_tier(rel)`, `escalate(rel, act_tier, social)`, `classify_activity(client, reply)` | A consent ladder for physical intimacy. Willingness gates each rung and high tension caps it down. |
+| `physical_tier(rel)`, `escalate(rel, act_tier, social)`, `classify_activity(client, reply, choose=None)` | A consent ladder for physical intimacy. Willingness gates each rung and high tension caps it down. With a choice backend (since 0.1.0a4), `classify_activity` asks "any affectionate or intimate touch?" first (none is rung 0), then the rung; without both answers it uses the prompt as before. |
 | `descriptor(rel, char, user, ...)` | Relationship summary plus behaviour and consent guidance, for the system prompt |
 | `boundary_note(rel, char, user, ...)` | A compact restatement of the current boundary, injected *after* the chat history so it is fresh |
 | `newly_reached(rel)`, `MILESTONES` | Milestones whose condition is newly met (e.g. becoming friends), for your app to announce |

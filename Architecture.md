@@ -24,7 +24,7 @@ Muninn never calls back into your app, and it never reads or writes your app's s
 | | `rolling` | a rolling summary that appends notes and condenses the oldest (`fold`, `check`) |
 | | `consolidate` | long-term bullets: append-only folds and a review pass that only deletes |
 | | `checks` | `clean_memory`, `keep_facts`: drop task talk, echoed rules, pasted transcript |
-| | `facts` | `dedupe_facts`, `match_facts`, the name/place/number veto |
+| | `facts` | `dedupe_facts`, `match_facts`, the name/place/number veto; with a choice backend, `worth_reading` and `lifetime` |
 | | `reinforce` | ACT-R strength and `evict`: repeated memories outlast one-offs |
 | | `recall` | `index_add`, `index_trim`, `index_drop` |
 | | `relationship` | `update`, `escalate`, milestones |
@@ -33,6 +33,7 @@ Muninn never calls back into your app, and it never reads or writes your app's s
 | | `models` | `Relationship`, `RelationshipPreset` (an on-disk format) |
 | | `names` | finding characters in text: whole words, titles skipped |
 | | `embeddings` | BGE-small, ONNX, CPU (optional) |
+| | `choice` | the optional choice backend (`Choose`, `ask`): a label and a confidence, or None |
 
 ## One chat turn
 
