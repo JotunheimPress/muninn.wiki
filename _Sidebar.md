@@ -1,6 +1,7 @@
 **[[Home]]**
 
 **Using Muninn**
+- [[Chat Memory Management]]
 - [[Getting Started]]
 - [[Architecture]]
 

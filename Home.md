@@ -15,6 +15,8 @@ Muninn is a Python library, not a service. It has no server, no database and no 
 
 ## Start here
 
+New to long-term chat memory? Read [[Chat Memory Management]] first: what a memory system adds over session history and a summary fold, the three memory tiers, and how they share the context window.
+
 1. [[Getting Started]]: install, the optional embedding model, and a minimal integration
 2. [[Architecture]]: what your app provides, what Muninn does, and one chat turn end to end
 3. The topic pages in the sidebar, for each part in depth
