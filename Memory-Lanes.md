@@ -2,7 +2,7 @@
 
 A design model for memory across many conversations: which past information may reach a prompt, and which boundaries it may cross. It describes the model first in neutral terms, as a task-centric chat tool, and then for character role-play, where the same model gains perspective and rules.
 
-> **Status: design.** This page records the agreed model. Muninn provides some of the mechanics today, and the rest is proposed in [JotunheimPress/muninn#21](https://github.com/JotunheimPress/muninn/issues/21). Storage, bridges and the confirmation UI belong to the apps.
+> **Status:** Muninn's mechanics are in `main` since #23 (unreleased; next alpha): the `lanes` module, `facts.across_lanes` and `facts.about_user`. Storage, bridges and the confirmation UI belong to the apps.
 
 ## Why not "session"
 
@@ -137,14 +137,18 @@ A character card supplies **identity**, not memory. Whether one character's memo
 
 ## Where Muninn stands
 
-| Concept | Muninn today | Proposed |
-|---|---|---|
-| Lane summary and state | `rolling.fold`, `summary`, `fold.drive` over a lane's turns | — |
-| Lane facts, commons | `facts`, `consolidate`, `reinforce` (one list, no lanes) | "about the user or the task?" check; counting a fact across lanes |
-| Recall within and across lanes | `index_search(where=...)` on extra entry keys | lane filters and budget splitting as helpers |
-| Bridge suggestions | — | ranking related lanes, with evidence |
-| Perspective (witnessing) | `where=` filters, `episodic.PersonMemory` | — (a lane filter plus a perspective filter) |
-| Sealing a done lane | — | app policy, documented here |
-| Storage, bridges, rejections, the confirmation UI | — | **always the app's** |
+| Concept | Muninn |
+|---|---|
+| Lane summary and state | `rolling.fold`, `summary`, `fold.drive` over a lane's turns |
+| Walls in recall | recall entries carry `lane` (and `witnesses`, a list of names); `lanes.where` / `lanes.search` read a lane and its bridged lanes only, own-lane hits first. An untagged entry is never read |
+| Bridges and forks | `lanes.Bridge` (two-way unless `two_way=False`), `lanes.reach` (one hop). A fork is a new lane plus a `Bridge` |
+| What a bridge carries | `lanes.bridge_block(lanes, budget)`: each bridged lane's state first, then its newest notes, within a budget borrowed from the long-term block; recall over bridged lanes via `lanes.search` |
+| Bridge suggestions | `lanes.related(index, lane, exclude=..., names=...)`: lanes whose turns and this lane's turns vote for each other (each turn's best gated hit, at least 40% both ways), with evidence and shared names. Never links |
+| Promotion candidates | `facts.across_lanes` (which lanes a fact appeared in, rewordings grouped) and `facts.about_user` (choice backend: about the user, or the task?). Never promotes |
+| Perspective (witnessing) | `lanes.where(..., witness=...)`, `episodic.PersonMemory` |
+| Sealing a done lane | app policy, as described above |
+| Storage, bridges, rejections, the confirmation UI | **the app's** |
+
+**Calibration.** `related` was tuned on 10 hand-built lanes (4 related pairs, 2 unrelated, task and role-play topics) with BGE-small: it finds exactly the 4 pairs. Counting every hit rather than each turn's best one couldn't tell related lanes from unrelated ones, and requiring the votes both ways is what removes one-sided matches. `facts.ABOUT_MIN` (0.7) is not measured yet. Retune both on your own data.
 
 See also: [[Chat Memory Management]] for the memory tiers inside a lane, [[Recall]] for `where=` filtering, and [[Facts and Reinforcement]] for dedupe and strength.
