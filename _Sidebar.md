@@ -16,6 +16,9 @@
 - [[Optional Memory Systems]]
 - [[Memory Lanes]]
 
+**Research**
+- [[MeMo and Modular Memory]]
+
 **Project**
 - [[Versioning and Releases]]
 - [[Contributing]]
